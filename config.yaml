@@ -1,0 +1,53 @@
+# Deal-Bot: Einstellungen
+# Alles hier kannst du direkt auf GitHub im Browser ändern (Stift-Symbol), der nächste Lauf nimmt die neuen Werte.
+
+# Kosten (wie im Rechner der Flipping-Zentrale)
+kosten:
+  ebay_prozent: 18.45      # 13,6 Provision + 1,6 international + 3,25 Währung
+  ebay_pro_bestellung: 0.40
+  partner_fix: 40
+  sprit: 10
+  partner_anteil_prozent: 20
+  mindestgewinn: 100       # darunter wird nicht gemeldet
+  max_anteil_von_V: 60     # Kaufpreis höchstens 60 % des Verkaufspreises
+
+# Städte: Postleitzahl im Zentrum + Radius in Meilen
+staedte:
+  - {name: Houston,     plz: "77002", radius: 40}
+  - {name: Dallas,      plz: "75201", radius: 40}
+  - {name: Austin,      plz: "78701", radius: 35}
+  - {name: Atlanta,     plz: "30303", radius: 40}
+  - {name: Chicago,     plz: "60601", radius: 40}
+  - {name: Phoenix,     plz: "85004", radius: 40}
+  - {name: Los Angeles, plz: "90012", radius: 40}
+
+# Modelle: V = eBay-Verkaufsmedian (gebraucht). Reihenfolge zählt: spezifische Modelle zuerst.
+modelle:
+  - {name: Aeron Remastered B, V: 910,  muss: [aeron], eins_von: [remastered, "2.0", v2], nicht: []}
+  - {name: Aeron Classic C,    V: 600,  muss: [aeron], eins_von: ["size c", "sz c", " c "], nicht: [remastered]}
+  - {name: Aeron Classic B,    V: 485,  muss: [aeron], eins_von: [], nicht: [remastered]}
+  - {name: Embody,             V: 1050, muss: [embody], eins_von: [], nicht: []}
+  - {name: Eames Aluminum Group, V: 790, muss: [eames], eins_von: [aluminum, management], nicht: [lounge, ottoman, "soft pad"]}
+  - {name: Eames Soft Pad,     V: 1200, muss: [eames, soft pad], eins_von: [], nicht: []}
+  - {name: Steelcase Gesture,  V: 650,  muss: [gesture], eins_von: [], nicht: []}
+  - {name: Steelcase Leap V2,  V: 399,  muss: [leap], eins_von: [], nicht: []}
+  - {name: Mirra 2,            V: 530,  muss: [mirra], eins_von: [], nicht: []}
+  - {name: Sayl,               V: 450,  muss: [sayl], eins_von: [], nicht: []}
+
+# Wörter, die einen Fund aussortieren
+ausschluss: [replica, inspired, "style chair", knockoff, "for parts", "parts only", "armrest only", "arms only", "seat only", "back only", caster, casters, wheels, cushion, "headrest only", "lumbar only", cover, "pellicle replacement", mesh replacement]
+
+# Wörter, die einen Fund melden, aber als Warnung markieren
+warnung: ["as is", "as-is", broken, damaged, "needs repair", torn, ripped, stain, stained, "no arms", armless, "missing", "does not", "doesn't"]
+
+# eBay-Suche: ein Aufruf pro Stadt (OR-Suche über alle Modelle)
+ebay:
+  aktiv: true
+  suchbegriffe: ["herman miller", aeron, embody, eames, steelcase gesture, steelcase leap, mirra, sayl]
+  nur_lokale_abholung: true
+
+# Alert-Mails aus deinem Postfach auswerten (optional, braucht Gmail-App-Passwort)
+mail:
+  aktiv: true
+  absender: [craigslist, ebay, offerup, facebookmail, swoopa]
+  tage_zurueck: 2
